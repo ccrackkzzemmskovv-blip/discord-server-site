@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: xotlaneyin-armane
+    runtime: node
+    plan: free
+    buildCommand: echo "No build needed"
+    startCommand: node server.js
+    envVars:
+      - key: DISCORD_GUILD_ID
+        value: "1338138399856656519"
