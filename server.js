@@ -175,5 +175,5 @@ const server = http.createServer((req,res) => {
 server.listen(port,'0.0.0.0',()=>console.log(`Website listening on port ${port}`));
 if (guildId) {
   if (token) { connectGateway(); refreshGuild(); setInterval(refreshGuild, 60_000); }
-  else { refreshWidget(); setInterval(refreshWidget, 30_000); }
-} else console.log('Create .env from .env.example and add the Discord server ID.');
+  else console.log('Discord live data is shown through the official widget in index.html.');
+} else console.log('No Discord server ID configured.');
