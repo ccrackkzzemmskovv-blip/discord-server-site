@@ -49,9 +49,9 @@ body{background:radial-gradient(ellipse at 78% -14%,#42296a66 0,transparent 38%)
       <div class="top-right"><span class="status"><i class="live-dot"></i>Сервер жив. Удивительно.</span><a class="discord-link" href="https://discord.gg/PERh2UJzR" target="_blank" rel="noreferrer">Найти нас в Discord ↗</a></div>
     </header>
     <nav class="tabs top-nav" aria-label="Разделы">
-          <button class="tab active" data-view="members">Участники <span class="count">41</span></button>
-          <button class="tab" data-view="roles">Роли <span class="count">76</span></button>
-          <button class="tab" data-view="awards">Премия 2026</button>
+          <button class="tab active" data-view="members" onclick="showTab('members')">Участники <span class="count">41</span></button>
+          <button class="tab" data-view="roles" onclick="showTab('roles')">Роли <span class="count">76</span></button>
+          <button class="tab" data-view="awards" onclick="showTab('awards')">Премия 2026</button>
           <div class="tools"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Найти кого-нибудь…" aria-label="Поиск"></div>
         </nav>
     <main>
@@ -177,7 +177,7 @@ body{background:radial-gradient(ellipse at 78% -14%,#42296a66 0,transparent 38%)
     const tabs=[...document.querySelectorAll('.tab')], search=document.querySelector('#search');
     let active='members';
     function render(){const selector=active==='members'?'#membersView .member':active==='roles'?'#roleList .role':'#awardsView .award-card';const items=[...document.querySelectorAll(selector)];const q=search.value.trim().toLowerCase();let shown=0;items.forEach(el=>{const ok=!q||(el.dataset.search+' '+el.innerText).toLowerCase().includes(q);el.classList.toggle('hide',!ok);if(ok)shown++});document.querySelector('#empty').style.display=shown?'none':'block'}
-    document.querySelector('.top-nav').addEventListener('click',event=>{const tab=event.target.closest('.tab[data-view]');if(!tab)return;active=tab.dataset.view;document.querySelectorAll('.top-nav .tab').forEach(t=>t.classList.toggle('active',t===tab));document.querySelector('#membersView').classList.toggle('hide',active!=='members');document.querySelector('#rolesView').classList.toggle('hide',active!=='roles');document.querySelector('#awardsView').classList.toggle('hide',active!=='awards');search.value='';render()});document.querySelector('#awardCta').addEventListener('click',()=>{document.querySelector('.top-nav .tab[data-view="awards"]').click();document.querySelector('.content').scrollIntoView({behavior:'smooth',block:'start'})});
+    function showTab(name){active=name;document.querySelectorAll('.top-nav .tab').forEach(t=>t.classList.toggle('active',t.dataset.view===name));document.querySelector('#membersView').classList.toggle('hide',name!=='members');document.querySelector('#rolesView').classList.toggle('hide',name!=='roles');document.querySelector('#awardsView').classList.toggle('hide',name!=='awards');search.value='';render()}document.querySelector('#awardCta').addEventListener('click',()=>{showTab('awards');document.querySelector('.content').scrollIntoView({behavior:'smooth',block:'start'})});
     search.addEventListener('input',render);
   </script>
 </body>
